@@ -49,6 +49,18 @@ jobs:
                       print("repointed", os.path.basename(f))
           PYEOF
           python3 hide-about.py _site
+      - name: Allow pinch zoom (viewport fix)
+        run: |
+          python3 - <<'PYEOF'
+          import re
+          p='_site/index.html'
+          t=open(p,encoding='utf-8').read()
+          t2=t.replace(', maximum-scale=1.0, user-scalable=no','')
+          assert t2!=t
+          open(p,'w',encoding='utf-8').write(t2)
+          s=open('_site/sw.js',encoding='utf-8').read()
+          open('_site/sw.js','w',encoding='utf-8').write(s+'\n/* viewport-zoom-v2 */')
+          PYEOF
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
