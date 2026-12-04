@@ -19,6 +19,36 @@ jobs:
           mkdir -p _site
           cat dist/part-* | base64 -d | tar xz -C _site
           cp LICENSE NOTICE _site/
+      # About section hidden on the owner's instruction (4 Dec 2026). dist/ still holds the full app with About.
+      # To restore About: delete this step (and the python file it writes) and re-run the workflow.
+      - name: Hide About section (owner request, restorable by deleting this step)
+        run: |
+          cat > hide-about.py <<'PYEOF'
+          import re, glob, os, sys
+          site = sys.argv[1]
+          old = [f for f in glob.glob(os.path.join(site, 'index-*.js'))]
+          assert len(old) == 1, old
+          p = old[0]
+          s = open(p, encoding='utf-8').read()
+          btn = re.compile(r",\(0,P\.jsxs\)\(`button`,\{onClick:\(\)=>e\(`/settings/about`\),[^\n]*?عن التطبيق`\}\),\(0,P\.jsx\)\(T,\{[^}]*\}\)\]\}\)")
+          s2, n1 = btn.subn("", s)
+          route = ",(0,P.jsx)(x,{path:`/settings/about`,element:(0,P.jsx)(es,{})})"
+          n2 = s2.count(route)
+          s2 = s2.replace(route, "")
+          print("about row removed:", n1, "about route removed:", n2)
+          assert n1 == 1 and n2 == 1
+          base = os.path.basename(p)
+          new = base.replace('index-', 'index-noabout-')
+          open(os.path.join(site, new), 'w', encoding='utf-8').write(s2)
+          os.remove(p)
+          for f in glob.glob(os.path.join(site, '*')):
+              if os.path.isfile(f) and f.endswith(('.html', '.js', '.json', '.webmanifest', '.css')):
+                  t = open(f, encoding='utf-8').read()
+                  if base in t:
+                      open(f, 'w', encoding='utf-8').write(t.replace(base, new))
+                      print("repointed", os.path.basename(f))
+          PYEOF
+          python3 hide-about.py _site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
