@@ -30,11 +30,10 @@ jobs:
           assert len(old) == 1, old
           p = old[0]
           s = open(p, encoding='utf-8').read()
-          btn = re.compile(r",\(0,P\.jsxs\)\(`button`,\{onClick:\(\)=>e\(`/settings/about`\),[^\n]*?عن التطبيق`\}\),\(0,P\.jsx\)\(T,\{[^}]*\}\)\]\}\)")
+          btn = re.compile(r"\(0,[A-Za-z]+\.jsxs\)\(`button`,\{onClick:\(\)=>\w\(`/settings/about`\),.*?عن التطبيق`\}\)[^\]]*\]\}\)")
           s2, n1 = btn.subn("", s)
-          route = ",(0,P.jsx)(x,{path:`/settings/about`,element:(0,P.jsx)(es,{})})"
-          n2 = s2.count(route)
-          s2 = s2.replace(route, "")
+          route = re.compile(r",\(0,[A-Za-z]+\.jsx\)\([A-Za-z]+,\{path:`/settings/about`,element:\(0,[A-Za-z]+\.jsx\)\([A-Za-z]+,\{\}\)\}\)")
+          s2, n2 = route.subn("", s2)
           print("about row removed:", n1, "about route removed:", n2)
           assert n1 == 1 and n2 == 1
           base = os.path.basename(p)
