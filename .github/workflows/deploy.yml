@@ -18,7 +18,7 @@ jobs:
         run: |
           mkdir -p _site
           cat dist/part-* | base64 -d | tar xz -C _site
-          cp LICENSE NOTICE _site/
+          cp LICENSE NOTICE.txt _site/
       # About section hidden on the owner's instruction (4 Dec 2026). dist/ still holds the full app with About.
       # To restore About: delete this step (and the python file it writes) and re-run the workflow.
       - name: Hide About section (owner request, restorable by deleting this step)
