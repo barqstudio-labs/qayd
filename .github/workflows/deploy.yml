@@ -60,6 +60,18 @@ jobs:
           s=open('_site/sw.js',encoding='utf-8').read()
           open('_site/sw.js','w',encoding='utf-8').write(s+'\n/* viewport-zoom-v2 */')
           PYEOF
+      - name: Native controls follow the theme (color-scheme)
+        run: |
+          python3 - <<'PYEOF'
+          import glob
+          files = glob.glob('_site/index-*.css')
+          assert files, 'no index css found'
+          css = '\nhtml{color-scheme:light}html.dark{color-scheme:dark}\n'
+          for f in files:
+              with open(f, 'a', encoding='utf-8') as fh:
+                  fh.write(css)
+          print('color-scheme patched into', files)
+          PYEOF
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
