@@ -18,7 +18,7 @@ jobs:
         run: |
           mkdir -p _site
           cat dist/part-* | base64 -d | tar xz -C _site
-          cp LICENSE NOTICE.txt _site/
+          cp LICENSE NOTICE.txt _site/ && python3 -c "import base64;exec(base64.b64decode('cD0nX3NpdGUvaW5kZXguaHRtbCcKdD1vcGVuKHAsZW5jb2Rpbmc9J3V0Zi04JykucmVhZCgpCmI9Jzxmb290ZXIgc3R5bGU9InRleHQtYWxpZ246Y2VudGVyO2ZvbnQtc2l6ZToxM3B4O3BhZGRpbmc6MTRweCAxMnB4O29wYWNpdHk6Ljg1Ij48YSBocmVmPSJMSUNFTlNFIj7Yp9mE2KrYsdiu2YrYtTwvYT4gwrcgPGEgaHJlZj0iTk9USUNFLnR4dCI+2KXYtNi52KfYsSDYp9mE2YXYtdin2K/YsTwvYT48L2Zvb3Rlcj4nCmFzc2VydCAnPC9ib2R5PicgaW4gdCBhbmQgJ05PVElDRS50eHQnIG5vdCBpbiB0Cm9wZW4ocCwndycsZW5jb2Rpbmc9J3V0Zi04Jykud3JpdGUodC5yZXBsYWNlKCc8L2JvZHk+JywgYisnPC9ib2R5PicsMSkpCnByaW50KCdxYXlkIGZvb3RlciBsaW5rcyBhZGRlZCcpCg=='))"
       # About section hidden on the owner's instruction (4 Dec 2026). dist/ still holds the full app with About.
       # To restore About: delete this step (and the python file it writes) and re-run the workflow.
       - name: Hide About section (owner request, restorable by deleting this step)
