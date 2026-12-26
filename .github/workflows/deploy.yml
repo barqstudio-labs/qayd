@@ -116,6 +116,9 @@ jobs:
               scroll-behavior: auto !important;
             }
           }
+          /* a11y: footer link width */
+          footer a, footer button { min-width: 44px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; }
+
           """
           files = glob.glob('_site/index-*.css')
           assert files, 'no index css found'
