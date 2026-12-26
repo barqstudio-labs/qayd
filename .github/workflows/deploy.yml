@@ -72,6 +72,49 @@ jobs:
                   fh.write(css)
           print('color-scheme patched into', files)
           PYEOF
+      - name: Accessibility pass (touch targets, focus ring, reduced motion)
+        run: |
+          python3 - <<'PYEOF'
+          import glob
+          css = """
+          /* === a11y pass 2026-12-26: touch targets, focus ring, reduced motion === */
+          footer a, footer button, footer summary,
+          .footer a, .site-footer a, .app-footer a, .foot a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+          }
+          button, [role="button"], select,
+          input[type="button"], input[type="submit"], input[type="reset"] {
+            min-height: 44px;
+            min-width: 44px;
+          }
+          input[type="checkbox"], input[type="radio"] { width: 24px; height: 24px; }
+          label:has(> input[type="checkbox"]), label:has(> input[type="radio"]) {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            min-height: 44px;
+          }
+          input[type="range"] { height: 44px; }
+          :focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+          @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+              animation-duration: .001ms !important;
+              animation-delay: 0s !important;
+              animation-iteration-count: 1 !important;
+              transition-duration: .001ms !important;
+              scroll-behavior: auto !important;
+            }
+          }
+          """
+          files = glob.glob('_site/index-*.css')
+          assert files, 'no index css found'
+          for f in files:
+              with open(f, 'a', encoding='utf-8') as fh:
+                  fh.write(css)
+          print('a11y css appended to', files)
+          PYEOF
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
