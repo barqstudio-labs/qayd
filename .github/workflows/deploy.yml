@@ -131,3 +131,17 @@ jobs:
         with:
           path: _site
       - uses: actions/deploy-pages@v4
+      - name: Canonical URL
+        run: |
+          python3 - <<'PYEOF'
+          p='_site/index.html'
+          t=open(p,encoding='utf-8').read()
+          assert 'rel="canonical"' not in t
+          assert '</title>' in t
+          link='<link rel="canonical" href="https://barqstudio-labs.github.io/qayd/">'
+          open(p,'w',encoding='utf-8').write(t.replace('</title>', '</title>'+link, 1))
+          PYEOF
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
