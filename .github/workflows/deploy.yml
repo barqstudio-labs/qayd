@@ -127,10 +127,6 @@ jobs:
                   fh.write(css)
           print('a11y css appended to', files)
           PYEOF
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-      - uses: actions/deploy-pages@v4
       - name: Canonical URL
         run: |
           python3 - <<'PYEOF'
@@ -140,7 +136,7 @@ jobs:
           assert '</title>' in t
           link='<link rel="canonical" href="https://barqstudio-labs.github.io/qayd/">'
           open(p,'w',encoding='utf-8').write(t.replace('</title>', '</title>'+link, 1))
-          PYEOF
+          PYEOF'
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
