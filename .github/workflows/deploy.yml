@@ -137,6 +137,18 @@ jobs:
           link='<link rel="canonical" href="https://barqstudio-labs.github.io/qayd/">'
           open(p,'w',encoding='utf-8').write(t.replace('</title>', '</title>'+link, 1))
           PYEOF
+      - name: Currency symbol spacing
+        run: |
+          python3 - <<'PYEOF'
+          import glob
+          p = glob.glob('_site/index-*.js')[0]
+          s = open(p, encoding='utf-8').read()
+          old = 'symbol:`\u062c.\u0645`'
+          assert old in s, 'symbol not found'
+          s = s.replace(old, 'symbol:`\u062c.\u0645 `', 1)
+          open(p, 'w', encoding='utf-8').write(s)
+          print('currency symbol spaced')
+          PYEOF
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
